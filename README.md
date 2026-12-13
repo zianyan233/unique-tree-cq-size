@@ -1,5 +1,7 @@
 # Double-exponential size of unique fitting tree queries
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25143285.svg)](https://doi.org/10.5281/zenodo.25143285)
+
 **Yuanhongde Wang** · [Preprint](paper/main.pdf) · [Lean proof](lean/UniqueTree.lean) · [Scope and checks](AUDIT.md)
 
 A sample can specify exactly one fitting tree conjunctive query up to equivalence, yet every explicit tree query representing the answer can be doubly exponentially large.
