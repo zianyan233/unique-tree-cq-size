@@ -1,0 +1,27 @@
+{
+  "title": "Double-exponential size of unique fitting tree queries",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "status": "preprint",
+  "version": "1.1.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "Over a fixed relational vocabulary, a sample can specify a unique fitting tree conjunctive query up to equivalence while every explicit representative has doubly exponentially many binary atoms in the square root of the input fact count. The construction also yields the bound for most-specific and strongly most-general tree fits and for the size of a member of any most-general tree basis. It makes no claim about basis cardinality, compressed output or arbitrary conjunctive queries. The extended source already noted the weakly most-general case.",
+  "verification": "Lean 4.33.1 + Mathlib verifies the explicit construction, uniqueness and binary atom lower bound. 74 standard-only axiom reports. Independent exact graph and proof checks; syntactic translation and fact count in the manuscript.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, writing and formal verification. Independent preprint; not peer reviewed.",
+  "sourceVenue": "Journal of the ACM",
+  "sourceUrl": "https://arxiv.org/pdf/2206.05080v3#page=56",
+  "problemSources": [
+    {
+      "label": "JACM source · extended v3, §5.5, p. 56",
+      "url": "https://arxiv.org/pdf/2206.05080v3#page=56"
+    }
+  ]
+}

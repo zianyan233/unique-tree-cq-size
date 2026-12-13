@@ -1,0 +1,25 @@
+{
+  "status": "SOLVED",
+  "headline": "Double-exponential explicit size of unique fitting tree queries",
+  "source": "https://arxiv.org/pdf/2206.05080v3#page=56",
+  "target": "Missing lower bounds for other types of tree-CQ fits after Theorem 5.37",
+  "theorems": [
+    "For every k, at most 14k^2 + 36k + 47 positive facts and fixed negatives over one fixed schema determine a unique fitting tree CQ up to equivalence.",
+    "All fits require at least 2^(4(2^(k+1)-1)) binary atoms. This covers unique, most-specific, weakly and strongly most-general fits and every member of every most-general basis.",
+    "The positives alone have a most-specific fit and all such fits satisfy the same size lower bound."
+  ],
+  "lean_files": [
+    "lean/UniqueTree.lean"
+  ],
+  "verify_cmd": [
+    "python3 verification/check.py",
+    "lake update",
+    "lake exe cache get",
+    "lake env lean -j1 -DwarningAsError=true lean/UniqueTree.lean"
+  ],
+  "axiom_reports": 74,
+  "formal_scope": "Rooted positive existential term semantics with both edge orientations; parameterized clock, finite-domain bounds, uniqueness and edge count. Incidence-tree syntax correspondence, explicit fact arithmetic and terminology corollaries are textual.",
+  "status_scope": "Explicit tree output size, not DAG size, unrestricted CQs or basis cardinality. Preprint, not peer reviewed.",
+  "version": "1.1.0",
+  "prior_work": "The proof of Theorem 5.37 (v3 p. 56) already identifies a weakly most-general witness. The scope here is uniqueness, most-specific and strongly most-general fits and the explicit size of each basis member. No basis-cardinality claim."
+}

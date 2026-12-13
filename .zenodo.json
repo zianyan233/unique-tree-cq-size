@@ -1,0 +1,20 @@
+{
+  "title": "Double-exponential size of unique fitting tree queries",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Over a fixed relational vocabulary, a sample can specify a unique fitting tree conjunctive query up to equivalence while every explicit representative has doubly exponentially many binary atoms in the square root of the input fact count. The construction also yields the bound for most-specific and strongly most-general tree fits and for the size of a member of any most-general tree basis. It makes no claim about basis cardinality, compressed output or arbitrary conjunctive queries. The extended source already noted the weakly most-general case.",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "conjunctive queries",
+    "relational database theory",
+    "size lower bounds",
+    "Lean 4"
+  ]
+}

@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.96in,top=0.87in,bottom=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\topc}{\mathord{*}}
+\newcommand{\target}{\mathcal P}
+\newcommand{\good}{\mathsf{G}}
+\newcommand{\past}{\mathsf{L}}
+\newcommand{\fut}{\mathsf{R}}
+\newcommand{\supp}{\mathsf{S}}
+\newcommand{\ask}{\mathsf{Acc}}
+\newcommand{\CQ}{\textup{CQ}}
+\newcommand{\eli}{\mathcal{ELI}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\N}{\mathcal N}
+\newcommand{\ent}{\models}
+\title{Double-exponential size of unique fitting tree queries}
+\author{Yuanhongde Wang}
+\date{}
+\hypersetup{pdftitle={Double-exponential size of unique fitting tree queries},pdfauthor={Yuanhongde Wang}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A collection of labeled examples can determine a tree conjunctive query up to equivalence while forcing every representation as a tree query to be doubly exponential. For every $k\ge 0$, we give $O((k+1)^2)$ positive facts over four unary and two binary symbols and a fixed family of negative examples. There is a fit, all fits are equivalent, and each has at least $2^{2^k}$ binary atoms. The same size bound holds for the most-specific query on the positives alone. The construction uses a product of small bit automata to synchronize a branching query. Extra paths in the query absorb backward traversals; a fixed finite structure forces the presence of those paths as well as the branching. This separates the cost of writing a query explicitly from the number of possible answers, which here is one.
+\end{abstract}
+
+\section{Problem and result}
+
+A tree conjunctive query (tree \CQ) is a unary conjunctive query whose incidence multigraph is a connected tree. A pointed instance is positive or negative according as its distinguished value should or should not be returned. A query \emph{fits} when it gets every label right; it is a \emph{unique fit} if every fitting tree \CQ{} is equivalent to it. Equivalence and containment are semantic, not assertions about the shape of the syntax.
+
+In their study of extremal fitting, ten Cate, Dalmau, Funk and Lutz prove a double-exponential explicit size lower bound for arbitrary fitting tree CQs~\cite[Theorem~5.37]{cdfl}. Their proof on p.~56 already notes that the constructed witness is \emph{weakly most general}. We claim no priority for that case. The remaining size gap is identified both in the conference paper~\cite[after Theorem~5.21]{pods} and on p.~56 of the public full version~\cite{cdfl}. A lower bound on the size of all fits does not by itself settle this issue. For example, a most-specific fit need not exist. We address uniqueness, most-specific and strongly most-general fits, and the size of individual basis members, not basis cardinality.
+
+\begin{theorem}\label{thm:main}
+Over a single fixed schema of four unary and two binary relations there are, for each $k\ge0$, a collection $\E_k^+$ of $k+2$ positive examples with at most $14k^2+36k+47$ facts in total, and a collection $\E^-$ independent of $k$, with these properties:
+\begin{enumerate}
+\item A fitting tree \CQ{} exists and is unique up to equivalence.
+\item Every fitting tree \CQ{} has at least $2^{L_k}$ binary atoms, where
+\[
+                       L_k=4(2^{k+1}-1)\ge 2^k .
+\]
+\item The same query is most specific on the positives alone, and every most-specific tree \CQ{} on those positives satisfies the same lower bound.
+\end{enumerate}
+\end{theorem}
+
+Here $k$ indexes a polynomial-size family, as in~\cite[Theorem~5.37]{cdfl}; it is not the number of input facts. In particular, with $n$ input facts the lower bound along the family is $2^{2^{\Omega(\sqrt n)}}$, not a claim that the inner exponent is linear in $n$. We count explicit syntax, not shared subexpressions.
+
+\begin{corollary}\label{cor:basis}
+For these labeled samples, most-specific, weakly most-general, strongly most-general and unique tree fits all exist, and each requires doubly exponential explicit size. A singleton basis of most-general fits exists; every member of any such basis has the same lower bound. The weakly most-general case is included only for completeness.
+\end{corollary}
+\begin{proof}
+The containment order on equivalence classes of fitting tree CQs is a singleton. Any basis covers that class and consists of fits. This is a size bound for members, not a lower bound on the number of members.
+\end{proof}
+
+\paragraph{Language.}
+Write $I,F,A_0,A_1$ for unary symbols and $E_0,E_1$ for binary symbols. We use marked, directed trees with a distinguished root. A mark is a unary atom. A step to a fresh child adds a binary atom, oriented either way. Equivalently, use $\top$, marks, conjunction at the current vertex, and existential steps $\langle d\rangle t$ and $\langle d^{-}\rangle t$ along outgoing and incoming $E_d$-arcs. To see the correspondence, remove unary leaves and suppress the degree-two binary-atom vertices of the incidence tree. A self-loop or a parallel pair would have created a cycle. Root the resulting ordinary tree at the answer variable and read off the marks and steps, once per atom. The converse uses fresh variables for steps and identifies only the roots at a conjunction. The answer variable must occur in the body; our witnesses have a root mark. Allowing $\top$ in the lower-bound argument can only enlarge the test language.
+
+Write $D,x\ent t$ for satisfaction. Marks and relations in products are interpreted coordinatewise. For any finite nonempty family of pointed instances, a tree term holds at the product point exactly when it holds at every factor point: project witnesses in one direction and tuple the witnesses in the other. A two-way simulation from $D$ to $D'$ relates vertices so as to preserve marks and to match every incident edge by one of the same label and direction with related other endpoints. Induction on terms shows that truth is preserved along simulations. In particular it is preserved by homomorphisms.
+
+\section{An exponential path in a product}\label{sec:clock}
+
+Let $w=d_1\cdots d_L$ be a word in $\bits^*$. A line for $w$ has levels $0,\ldots,L$, with the arc $i-1\xrightarrow{d_i}i$ for $1\le i\le L$. It carries $I$ at level zero, $F$ at level $L$, and both $A$-marks everywhere. We construct a long line using small factors, with no extra incoming arcs that could be traversed in reverse.
+
+Use $k+1$ bit factors, indexed by $j=0,\ldots,k$. Factor $j$ has states $R_i(z),C_i(z)$, where $0\le i\le k+1$ and $z\in\bits$. Read $R$ as return and $C$ as carry. Every state carries both $A$-marks. The pointed state $R_k(0)$ alone carries $I$, and the two $C_{k+1}(z)$ carry $F$. The following table lists all transitions from indices $0\le i\le k$. A test or assignment to bit $b_h$ applies only to factor $j=h$, where it reads or changes $z$. All unassigned bits are unchanged. There are no transitions from index $k+1$.
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Source & Condition & Label & Destination & Assignment\\
+\midrule
+$R_0$ & always & 0 & $C_0$ & none\\
+$R_i$ ($i>0$) & $b_{i-1}=0$ & 0 & $R_{i-1}$ & none\\
+$C_i$ & $b_i=0$ & 1 & $R_i$ & $b_i\gets 1$\\
+$C_i$ & $b_i=1$ & 0 & $C_{i+1}$ & $b_i\gets 0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:clock}
+The component of the product point, allowing traversal in either direction, is a line of length $L_k$. Its word $w_k$ is given by
+\[
+ v_0=0,\qquad v_{i+1}=0w_i,\qquad w_i=v_i\,1\,v_i\,0 .
+\]
+\end{lemma}
+\begin{proof}
+A synchronized tuple has a common mode and index; its bits may differ. At such a tuple the forward label is forced whenever a move exists. For a return it is zero; for a carry inspect bit $i$. For a fixed label, the successor of each factor state is unique when defined.
+
+The incoming label at $C_i$ can only be zero. At $R_i$ with $i\le k$, an incoming one sets bit $i$, while an incoming zero from $R_{i+1}$ requires bit $i$ to be zero. Thus the incoming label is forced by bit $i$. For each fixed label there is at most one predecessor in \emph{each factor}: at $C_0$ the source must be $R_0$; at $C_i$ with $i>0$ it must be $C_{i-1}$; at $R_i$ its mode is fixed by the label. The value of a bit that was overwritten is known from its guard. These local statements exclude nonsynchronized competitors as well. The product point has no predecessor and the terminal carry has no successor.
+
+Starting at $R_i$ with bits $0,\ldots,i$ zero, the word $v_i$ reaches $C_i$ unchanged; this part works for either value of bit $i$ if only the lower bits are zero. For $i=0$ this is the first table row. For $i>0$ descend once and perform the preceding excursion $w_{i-1}$. Now the first $v_i$ in $w_i$ reaches $C_i$, the one sets bit $i$ and returns to $R_i$, the second $v_i$ reaches $C_i$ again, and the zero clears bit $i$ and reaches $C_{i+1}$. This proves the excursion by induction. A repeated vertex on the path would, by uniqueness of predecessors, give a predecessor to its first vertex. Hence the component is exactly this line. Its length satisfies $L_0=4$ and $L_{i+1}=4+2L_i$.
+\end{proof}
+
+The last positive factor has states $0,1,\topc$, pointed at $0$. All three have both endpoint marks; $a\in\bits$ carries $A_a$ alone among the tags, and the \emph{hub} $\topc$ has both tags. For each label, every arc is present except those from $0$ or $1$ to $\topc$. Its fact count is $10+14=24$. Each bit factor has $8(k+2)+3$ unary facts and $6(k+1)-2-\mathbf{1}_{j<k}$ binary facts. Summation proves the claimed positive input bound. The marked roots are active.
+
+By the product property and Lemma~\ref{lem:clock}, the entire positive test is now evaluation at $(0,0)$ in the product $\target_w$ of the line and the three-state factor, with $w=w_k$. Its states are $(i,a)$ with $a\in\{0,1,\topc\}$. A regular state has only regular successors, whereas a hub can reach all tags in the next level.
+
+\section{A finite most-specific tree}\label{sec:witness}
+
+Build a query $Q_w$ as follows.
+\begin{enumerate}
+\item Make a full binary tree of depth $L$ with root tagged $A_0$. At depth $i-1$ put two outgoing arcs labeled $d_i$ to children tagged $A_0$ and $A_1$. Put $I$ on the root and $F$ on the leaves.
+\item For every nonroot vertex $x$ at depth $i$, attach a \emph{private} copy of the whole line of $w$, with both tags at every position and the endpoint marks as before. Add a single arc labeled $d_i$ from position $i-1$ of this line to $x$.
+\end{enumerate}
+Each attachment joins disjoint trees with one edge; in particular this is a tree even with the private lines present. One can use the same unary atom twice in a formula describing the central vertex of a private line, or omit the duplicate; this has no effect on either truth or the binary-atom count.
+
+\begin{lemma}\label{lem:max}
+$Q_w$ holds at the point of $\target_w$. Whenever a tree term $t$ holds at that point, $Q_w$ implies $t$.
+\end{lemma}
+\begin{proof}
+Map main vertices by level and tag, and all vertices on private lines to the hubs at the corresponding levels. This proves the first assertion. In the opposite direction, simulate $\target_w$ inside the query tree. Relate a regular state to any main vertex of the same level and tag. Also relate \emph{every} state at level $i$ to every private-line vertex at position $i$. At a main vertex, the children witness all forward moves, and the private predecessor witnesses every possible backward move, whatever its tag. At a private-line vertex the neighboring positions suffice in both directions, since they have both tags. This simulation starts at the roots. Its composition with a satisfying assignment of $Q_w$ proves the implication.
+\end{proof}
+
+In particular $Q_w$ is most specific even before any negatives are added. The purpose of the negatives is to force the converse implication for \emph{all} fits.
+
+\section{Fixed negatives and the converse}\label{sec:negative}
+
+On an arbitrary structure, forget edge labels temporarily and write $x\to y$ for either edge. Let $U(x)$ mean both tags hold. Define $\past,\fut$ by finite paths through $U$-vertices, from an $I$-vertex and to an $F$-vertex, respectively, including the two ends. Define
+\[
+ \supp(x)=I(x)\lor \exists y\,(y\to x\land\past(y)\land\fut(y)).
+\]
+Let $\good$ be the least predicate closed under the rule
+\[
+ \supp(x)\land
+ \left(F(x)\lor\bigwedge_{a\in\bits}\exists y\,
+            (x\to y\land A_a(y)\land\good(y))\right)
+          \ \Longrightarrow\ \good(x).
+\]
+The two witnesses need not be distinct. Put $\ask(x)=A_0(x)\land\good(x)$.
+
+\begin{lemma}\label{lem:negative}
+There is a fixed finite family of negative examples such that a term $t$ rejects them all exactly when, in every structure, $t$ implies $\ask$.
+\end{lemma}
+\begin{proof}
+Make a structure $\N$ whose elements are assignments to the twelve bits
+\[
+ I,F,A_0,A_1,\past,\fut,\good,\quad p,q,r,s_0,s_1
+\]
+satisfying the implications
+\begin{align*}
+ A_0\land A_1\land(I\lor p)&\ \Longrightarrow\ \past,&
+ A_0\land A_1\land(F\lor r)&\ \Longrightarrow\ \fut,\\
+ (I\lor q)\land\big(F\lor (s_0\land s_1)\big)&\ \Longrightarrow\ \good .
+\end{align*}
+The first four bits give unary facts. For either label, allow an edge $c\to b$ exactly when
+\begin{align*}
+ \past(c)&\Rightarrow p(b),&
+ \past(c)\land\fut(c)&\Rightarrow q(b),&
+ \fut(b)&\Rightarrow r(c),\\
+ A_0(b)\land\good(b)&\Rightarrow s_0(c),&
+ A_1(b)\land\good(b)&\Rightarrow s_1(c).
+\end{align*}
+Use all pointings of $\N$ at colors not satisfying $A_0\land\good$ in their bits as negatives. Every color has an edge to the assignment with exactly $p,q$ set, so these pointings are active.
+
+Any structure maps homomorphically to $\N$: give each vertex its true marks and computed $\past,\fut,\good$ values. Set $p,q$ for the existence of a predecessor satisfying $\past$, respectively $\past\land\fut$; set $r$ for a successor satisfying $\fut$, and $s_a$ for a successor satisfying $A_a\land\good$. Thus a vertex satisfying $t$ but not $\ask$ would witness acceptance of a negative. Conversely, in $\N$, every actual derivation of $\past,\fut,\good$ forces the corresponding bit by induction on the finite derivation. Semantic implication of $\ask$ therefore suffices for rejecting all the negatives.
+\end{proof}
+
+The witness $Q_w$ rejects them: every private line supplies $\past$ and $\fut$ at the needed predecessor, and $\good$ follows up the full tree. It is essential to force the private lines too; ordinary branching alone would not give uniqueness when inverse steps are allowed.
+
+\begin{lemma}\label{lem:force}
+Every term $t$ true at the point of $\target_w$ and rejecting all the fixed negatives implies $Q_w$.
+\end{lemma}
+\begin{proof}
+Let $M,x\ent t$. The product $\target_w\times M$ satisfies $t$ at $((0,0),x)$, so Lemma~\ref{lem:negative} gives $\ask$ there. Read a derivation of $\good$ in the product. At level $i$ every backward path ending at an $I$-mark must have length $i$ and the prescribed reverse labels. Likewise every forward path to an $F$-mark uses exactly the remaining suffix. In particular, $\supp$ at level zero requires $I$. At a positive level $i$ it supplies an incoming $d_i$-arc from a vertex satisfying both $\past$ and $\fut$. Their two paths, projected to $M$, realize the private line attached at position $i-1$.
+
+At a nonterminal level $i<L$, the terminal rule cannot apply, and the two successor witnesses must both use $d_{i+1}$. At level $L$ no successor exists and $F$ is forced. Induction along the derivation, projecting all witnesses to $M$, gives the entire main tree with the required attached lines. The root tag is supplied by $\ask$. This is a satisfying assignment of $Q_w$ in $M$; it may identify vertices, as allowed by conjunctive-query semantics.
+\end{proof}
+
+Together, Lemmas~\ref{lem:max} and~\ref{lem:force} prove uniqueness. We still have to exclude a much smaller equivalent tree.
+
+\section{Charging distinct addresses}\label{sec:charge}
+
+For each binary word $u$ of length $L>0$ build a test structure $D_u$. Add to every state $x$ of $\target_w$ a memory string $z$, initially empty. Keep an arc $(x,z)\xrightarrow{d}(y,z')$ if its projection is an arc and either $x$ is a hub, with no memory constraint, or $y$ is regular of tag $b$ and $z'=zb$. Keep the original marks except that a regular state at level $L$ with memory $u$ loses all of them. One may use all finite strings as memories: the argument below uses only implications already proved on arbitrary structures, not an assumption that finite-database containment extends to infinite models.
+
+In $D_u$ the query $Q_w$ fails at the lifted root. Its main branch indexed by $u$ must remain regular and accumulate exactly this memory, since the tags on that branch force the choices. Its last vertex cannot have the required mark.
+
+\begin{lemma}\label{lem:charge}
+Suppose $\target_w,x\ent t$ and fix a memory $z$. If $e(t)$ counts binary atoms, there is a set $S$ of at most $e(t)$ words such that $D_u,(x,z)\ent t$ whenever $u\notin S$ and $u\ne z$.
+\end{lemma}
+\begin{proof}
+Induct on $t$. A mark at $(x,z)$ is protected by $u\ne z$; the empty conjunction costs nothing. At a conjunction take the union. For a forward existential step choose one positive witness $y$ and an allowed memory $z'$ independently of $u$; append the new tag if the source is regular and use the empty memory otherwise. Add $z'$ to the exceptional set returned for the subterm. For a backward step, replace the chosen predecessor by the hub of its level. This preserves the subterm since sending every state to its same-level hub is a homomorphism, and the hub still points to $x$. Its memory may be chosen empty independently of $u$ and $z$. Add that one memory to the subterm's exceptional set. Each step thus costs at most one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Existence and uniqueness follow from Sections~\ref{sec:clock}--\ref{sec:negative}. At the root, $z$ is empty and $L_k>0$. Every fitting term implies $Q_{w_k}$ and so must fail on all $2^{L_k}$ tests. Lemma~\ref{lem:charge} charges each such word to the exceptional set, giving the binary-atom bound. An explicit tree with $e$ binary atoms has $e+1$ variables. Finally, a most-specific query on the positives must imply $Q_{w_k}$ on every finite input, in particular on every fixed negative. It therefore fits the labeled collection and the same bound applies.
+\end{proof}
+
+\paragraph{A description-logic consequence.}
+In the terminology of Jung, Lutz and Wolter~\cite[Sections~3 and~8]{jlw}, take the disjoint union of the positive examples as one ABox with their pointed individuals as examples, with empty TBox and full signature. An $\eli$ concept holds at each example under entailment exactly when it holds in its component: the fact structure is itself a model and maps to every other model, and the concept is connected at its root. Thus $Q_{w_k}$ gives an existing most specific $\eli$ concept that requires doubly exponentially many existential steps. This concerns multiple individuals. It is not a bound for a single individual or for least common subsumers of concept descriptions with arbitrary background theories.
+
+\paragraph{Verification scope.}
+The companion file \texttt{UniqueTree.lean} proves the clock excursion and its length, the two-way simulation and product implications, the fixed negative test needed for uniqueness, and the address count. Theorems \texttt{double\_exp} and \texttt{positives\_only} quantify over arbitrary $k$ and terms. The incidence-syntax correspondence, fact counts, consequences for bases and description-logic terminology are given in the text. Independent finite tests generate the synchronized components in both directions through $k=9$, evaluate two explicit query trees directly, and compare negative-template evaluation with a separate closure algorithm. They are not used as a proof for larger $k$.
+
+\begin{thebibliography}{9}
+\bibitem{cdfl}
+B.~ten Cate, V.~Dalmau, M.~Funk and C.~Lutz.
+Extremal fitting problems for conjunctive queries.
+\emph{Journal of the ACM} 73(6), 2026.
+\href{https://doi.org/10.1145/3858670}{doi:10.1145/3858670}.
+Numbering refers to the public full version,
+\href{https://arxiv.org/abs/2206.05080v3}{arXiv:2206.05080v3}, 2025.
+\bibitem{pods}
+B.~ten Cate, V.~Dalmau, M.~Funk and C.~Lutz.
+Extremal fitting problems for conjunctive queries.
+In \emph{PODS}, pp.~89--98, 2023.
+\href{https://doi.org/10.1145/3584372.3588655}{doi:10.1145/3584372.3588655}.
+\bibitem{jlw}
+J.~C. Jung, C.~Lutz and F.~Wolter.
+Least general generalizations in description logic: verification and existence.
+\emph{AAAI}, 2020.
+\href{https://www.informatik.uni-leipzig.de/kr/research/papers/2020/JLW-AAAI20.pdf}{Full version}.
+\end{thebibliography}
+\end{document}

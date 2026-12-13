@@ -1,0 +1,74 @@
+'ClockTree.Sim.holds' does not depend on any axioms
+'ClockTree.Hom.holds' does not depend on any axioms
+'ClockTree.holds_pair' depends on axioms: [propext]
+'ClockTree.holds_pack' depends on axioms: [propext, Classical.choice]
+'ClockTree.left_tags' does not depend on any axioms
+'ClockTree.right_tags' does not depend on any axioms
+'ClockTree.hub_out' does not depend on any axioms
+'ClockTree.hub_in' does not depend on any axioms
+'ClockTree.regular_in' does not depend on any axioms
+'ClockTree.regular_out' does not depend on any axioms
+'ClockTree.covered' depends on axioms: [propext]
+'ClockTree.maximal' depends on axioms: [propext]
+'ClockTree.tags_base' does not depend on any axioms
+'ClockTree.left_base' does not depend on any axioms
+'ClockTree.right_base' does not depend on any axioms
+'ClockTree.history_base' does not depend on any axioms
+'ClockTree.regular_base' does not depend on any axioms
+'ClockTree.lift_out' depends on axioms: [propext, Quot.sound]
+'ClockTree.lift_in' does not depend on any axioms
+'ClockTree.follow' does not depend on any axioms
+'ClockTree.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.neg_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.neg_active' depends on axioms: [propext]
+'ClockTree.color_closed' depends on axioms: [propext]
+'ClockTree.closure' depends on axioms: [propext]
+'ClockTree.neg_left' depends on axioms: [propext]
+'ClockTree.neg_right' depends on axioms: [propext]
+'ClockTree.neg_hist' depends on axioms: [propext]
+'ClockTree.neg_regular' depends on axioms: [propext]
+'ClockTree.allows_witness' depends on axioms: [propext]
+'ClockTree.pinL' does not depend on any axioms
+'ClockTree.pinR' does not depend on any axioms
+'ClockTree.pinSupport' depends on axioms: [propext]
+'ClockTree.pinGood' depends on axioms: [propext]
+'ClockTree.force' depends on axioms: [propext]
+'ClockTree.witness_fits' depends on axioms: [propext]
+'ClockTree.unique' depends on axioms: [propext]
+'ClockTree.Tight.rev' does not depend on any axioms
+'ClockTree.Trail.append' does not depend on any axioms
+'ClockTree.Tight.one' does not depend on any axioms
+'ClockTree.Trail.zero' does not depend on any axioms
+'ClockTree.Trail.pop' does not depend on any axioms
+'ClockTree.Ends.forward' does not depend on any axioms
+'ClockTree.Ends.reverse' does not depend on any axioms
+'ClockTree.trace_equiv' does not depend on any axioms
+'ClockTree.cell_eq' does not depend on any axioms
+'ClockTree.cell_card' does not depend on any axioms
+'ClockTree.central' depends on axioms: [propext, Quot.sound]
+'ClockTree.local_out' does not depend on any axioms
+'ClockTree.local_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.out_digit' depends on axioms: [propext]
+'ClockTree.in_digit' depends on axioms: [propext, Quot.sound]
+'ClockTree.tight_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.first_block' depends on axioms: [propext, Quot.sound]
+'ClockTree.timer_ends' depends on axioms: [propext, Quot.sound]
+'ClockTree.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.clock_trail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.clock_length' depends on axioms: [propext, Quot.sound]
+'ClockTree.clock_exp' depends on axioms: [propext, Quot.sound]
+'ClockTree.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.paint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.neg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.input_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.charge_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.binary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.edges_le_atoms' does not depend on any axioms
+'ClockTree.double_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTree.positives_only' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+negative types, bad roots, facts per instance: 2675 1963 5008844
+k, positive facts, exact path length: 0 47 4
+  explicit tree vertices, binary atoms, distinct unary atoms: 181 180 408
+  all single unary deletions and rooted edge prunings fail
+k, positive facts, exact path length: 1 97 12
+  explicit tree vertices, binary atoms, distinct unary atoms: 114661 114660 241608
+k, positive facts, exact path length: 2 175 28
+k, positive facts, exact path length: 3 281 60
+k, positive facts, exact path length: 4 415 124
+k, positive facts, exact path length: 5 577 252
+k, positive facts, exact path length: 6 767 508
+k, positive facts, exact path length: 7 985 1020
+k, positive facts, exact path length: 8 1231 2044
+k, positive facts, exact path length: 9 1505 4092
+PASS
